@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GlowSkin — Seller Dashboard (Demo)</title>
+  <meta name="description" content="Frontend-only demo of the GlowSkin seller dashboard. Nothing is saved.">
+  <link rel="stylesheet" href="css/prototype.css">
+</head>
+<body>
+
+  <!-- Demo notice -->
+  <div class="demo-strip" role="status">
+    <span class="demo-dot"></span>
+    <span>Frontend demo — nothing is saved to a real database. Explore freely; all changes are temporary.</span>
+  </div>
+
+  <div class="app">
+    <!-- ============================ Sidebar ============================ -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">GS</span>
+        <div class="brand-text">
+          <span class="brand-name">GlowSkin</span>
+          <span class="brand-caption">Seller dashboard</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item is-active" data-section="home" aria-current="page">
+          <svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-section="products">
+          <svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
+          <span>Products</span>
+        </button>
+        <button class="nav-item" data-section="discounts">
+          <svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M20.6 13.4L13.4 20.6a2 2 0 01-2.8 0L3.4 13.4a2 2 0 01-.6-1.4V5a2 2 0 012-2h7a2 2 0 011.4.6l7.4 7.4a2 2 0 010 2.4z"/><circle cx="8.5" cy="8.5" r="1.4"/></svg>
+          <span>Discounts</span>
+        </button>
+        <button class="nav-item" data-section="blog">
+          <svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/><path d="M9 13h6M9 17h6"/></svg>
+          <span>Blog posts</span>
+        </button>
+        <button class="nav-item" data-section="profile">
+          <svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 11-4 0v-.2a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H3a2 2 0 110-4h.2a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.6 1.6 0 001.8.3h0a1.6 1.6 0 001-1.5V3a2 2 0 114 0v.2a1.6 1.6 0 001 1.5h0a1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8v0a1.6 1.6 0 001.5 1H21a2 2 0 110 4h-.2a1.6 1.6 0 00-1.5 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="mini-user">
+          <span class="avatar avatar-sm" id="sidebarAvatar">AR</span>
+          <div class="mini-user-text">
+            <span class="mini-user-name">Amir Reza</span>
+            <span class="mini-user-store">GlowSkin store</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-block" id="btnLogout" type="button">Log out (demo)</button>
+      </div>
+    </aside>
+
+    <!-- Sidebar overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- ============================ Main ============================ -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="btnMenu" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h1 id="pageTitle">Overview</h1>
+          <p id="pageSubtitle">Your store at a glance</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="btnStorefront" type="button">
+            <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true"><path d="M2 12l10-7 10 7"/><path d="M4 10v10h16V10"/></svg>
+            View storefront
+          </button>
+          <button class="btn btn-primary" id="btnQuickAdd" type="button">
+            <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Add product
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <!-- ================== HOME ================== -->
+        <section class="app-section is-active" id="section-home">
+          <div class="welcome-card">
+            <div>
+              <h2>Good day, Amir 👋</h2>
+              <p>Here is what is happening with <strong>GlowSkin</strong> today.</p>
+            </div>
+            <button class="btn btn-soft" type="button" data-goto="profile">Complete store profile</button>
+          </div>
+
+          <div class="stat-grid" id="homeStats"></div>
+
+          <div class="two-col">
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">Quick actions</h3>
+              </div>
+              <div class="quick-actions" id="quickActions"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">Recent activity</h3>
+              </div>
+              <ul class="activity-list" id="recentActivity"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================== PRODUCTS ================== -->
+        <section class="app-section" id="section-products" hidden>
+          <div class="card">
+            <div class="panel-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                <input type="search" id="productSearch" class="field" placeholder="Search products…" aria-label="Search products">
+              </div>
+              <select id="productCategoryFilter" class="field field-select" aria-label="Filter by category">
+                <option value="">All categories</option>
+              </select>
+              <select id="productStatusFilter" class="field field-select" aria-label="Filter by status">
+                <option value="">All statuses</option>
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+              </select>
+              <button class="btn btn-primary" id="btnAddProduct" type="button">+ Add product</button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th class="th-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="productRows"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="productEmpty" hidden>
+              <span class="empty-emoji" aria-hidden="true">📦</span>
+              <h3>No products found</h3>
+              <p>Try a different search, or add your first product.</p>
+              <button class="btn btn-primary" type="button" onclick="D.openProductForm()">+ Add product</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================== PRODUCT FORM ================== -->
+        <section class="app-section" id="section-product-form" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title" id="productFormTitle">Add product</h3>
+              <button class="btn btn-ghost" type="button" onclick="D.go('products')">← Back to products</button>
+            </div>
+            <form id="productForm" novalidate>
+              <div class="form-grid">
+                <div class="col-main">
+                  <div class="field-group">
+                    <label class="field-label" for="pfName">Product name *</label>
+                    <input type="text" id="pfName" class="field" placeholder="e.g. Gentle Foaming Cleanser">
+                    <div class="field-msg" data-for="pfName"></div>
+                  </div>
+
+                  <div class="row-2">
+                    <div class="field-group">
+                      <label class="field-label" for="pfCategory">Category</label>
+                      <select id="pfCategory" class="field field-select"></select>
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="pfBrand">Brand</label>
+                      <select id="pfBrand" class="field field-select"></select>
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="pfSkinType">Skin type (optional)</label>
+                    <select id="pfSkinType" class="field field-select">
+                      <option value="">Choose…</option>
+                      <option>All skin types</option>
+                      <option>Normal</option>
+                      <option>Dry</option>
+                      <option>Oily</option>
+                      <option>Combination</option>
+                      <option>Sensitive</option>
+                    </select>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="pfDescription">Description</label>
+                    <textarea id="pfDescription" class="field" rows="4" placeholder="Short, honest description…"></textarea>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="pfIngredients">Ingredients (optional)</label>
+                    <textarea id="pfIngredients" class="field" rows="3" placeholder="One per line or comma separated"></textarea>
+                  </div>
+                </div>
+
+                <div class="col-side">
+                  <!-- Media -->
+                  <div class="card card-inset">
+                    <h4 class="h4-title">Product images</h4>
+                    <div class="upload-drop" id="mainImageDrop">
+                      <input type="file" id="pfMainImage" accept="image/*" hidden>
+                      <div class="upload-label" id="mainImageLabel">
+                        <span class="upload-icon">🖼️</span>
+                        <span><strong>Add a main photo</strong><br><small>Click to choose a file</small></span>
+                      </div>
+                    </div>
+                    <div class="upload-preview" id="pfMainPreview" hidden>
+                      <img id="pfMainPreviewImg" alt="Main image preview">
+                      <button type="button" class="icon-btn-small" onclick="D.clearMainImage()" aria-label="Remove">✕</button>
+                    </div>
+                    <div class="extra-uploads">
+                      <label class="btn btn-soft btn-block" for="pfExtraImages">+ Add more photos</label>
+                      <input type="file" id="pfExtraImages" accept="image/*" multiple hidden>
+                    </div>
+                    <div class="thumb-row" id="pfExtraPreview"></div>
+                    <p class="hint">Preview is local only — photos are not uploaded anywhere in this demo.</p>
+                  </div>
+
+                  <!-- Pricing -->
+                  <div class="card card-inset">
+                    <h4 class="h4-title">Price &amp; stock</h4>
+                    <div class="field-group">
+                      <label class="field-label" for="pfPrice">Price (Toman) *</label>
+                      <input type="number" id="pfPrice" class="field" min="1" step="1" placeholder="e.g. 1250000">
+                      <div class="field-msg" data-for="pfPrice"></div>
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="pfStock">Stock quantity *</label>
+                      <input type="number" id="pfStock" class="field" min="0" step="1" placeholder="e.g. 25">
+                      <div class="field-msg" data-for="pfStock"></div>
+                    </div>
+                  </div>
+
+                  <!-- Discount -->
+                  <div class="card card-inset">
+                    <h4 class="h4-title">Discount</h4>
+                    <label class="switch-row">
+                      <span class="switch-label">Enable discount</span>
+                      <span class="switch">
+                        <input type="checkbox" id="pfDiscountOn">
+                        <span class="switch-slider" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                    <div class="field-group" id="pfDiscountFields" hidden>
+                      <label class="field-label" for="pfDiscountPercent">Discount percentage</label>
+                      <div class="input-suffix">
+                        <input type="number" id="pfDiscountPercent" class="field" min="1" max="100" placeholder="e.g. 15">
+                        <span class="suffix">%</span>
+                      </div>
+                      <div class="field-msg" data-for="pfDiscountPercent"></div>
+                    </div>
+                    <div class="price-preview" id="pfDiscountPreview"></div>
+                  </div>
+
+                  <!-- Status -->
+                  <div class="card card-inset">
+                    <h4 class="h4-title">Status &amp; visibility</h4>
+                    <label class="radio-row">
+                      <input type="radio" name="pfStatus" value="draft" checked>
+                      <span><strong>Draft</strong><br><small>Hidden from the shop</small></span>
+                    </label>
+                    <label class="radio-row">
+                      <input type="radio" name="pfStatus" value="published">
+                      <span><strong>Published</strong><br><small>Visible in your shop</small></span>
+                    </label>
+                    <label class="switch-row">
+                      <span class="switch-label">Feature on homepage</span>
+                      <span class="switch">
+                        <input type="checkbox" id="pfFeatured">
+                        <span class="switch-slider" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="pfSubmit">Save product</button>
+                <button type="button" class="btn btn-ghost" onclick="D.go('products')">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ================== DISCOUNTS ================== -->
+        <section class="app-section" id="section-discounts" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Discounts</h3>
+            </div>
+            <div class="notice" id="discountSummary"></div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Original</th>
+                    <th>Discount</th>
+                    <th>Final price</th>
+                    <th>Active</th>
+                    <th class="th-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="discountRows"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="discountEmpty" hidden>
+              <span class="empty-emoji" aria-hidden="true">🏷️</span>
+              <h3>No discounts yet</h3>
+              <p>Open any product and enable a discount to start.</p>
+              <button class="btn btn-primary" type="button" onclick="D.go('products')">Browse products</button>
+            </div>
+            <div class="tip-card">
+              <strong>How discounts work</strong>
+              <p>You enter a percentage (1–100). The seller system calculates the discounted price for you in Toman and shows it everywhere — your original price is never changed. This demo does the same calculation live.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================== BLOG ================== -->
+        <section class="app-section" id="section-blog" hidden>
+          <div class="card">
+            <div class="panel-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                <input type="search" id="postSearch" class="field" placeholder="Search articles…" aria-label="Search articles">
+              </div>
+              <button class="btn btn-primary" id="btnAddPost" type="button">+ New article</button>
+            </div>
+            <div class="post-list" id="postList"></div>
+            <div class="empty-state" id="postEmpty" hidden>
+              <span class="empty-emoji" aria-hidden="true">✍️</span>
+              <h3>No articles found</h3>
+              <p>Write your first skincare article to help your customers.</p>
+              <button class="btn btn-primary" type="button" onclick="D.openPostForm()">+ New article</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================== POST FORM ================== -->
+        <section class="app-section" id="section-post-form" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title" id="postFormTitle">New article</h3>
+              <button class="btn btn-ghost" type="button" onclick="D.go('blog')">← Back to articles</button>
+            </div>
+            <form id="postForm" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="ppTitle">Article title *</label>
+                <input type="text" id="ppTitle" class="field" placeholder="e.g. A Simple Morning Skincare Routine">
+                <div class="field-msg" data-for="ppTitle"></div>
+              </div>
+
+              <div class="row-2">
+                <div class="field-group">
+                  <label class="field-label">Featured image</label>
+                  <input type="file" id="ppImage" accept="image/*" hidden>
+                  <button type="button" class="btn btn-soft btn-block" onclick="document.getElementById('ppImage').click()">+ Upload featured image</button>
+                  <div class="upload-preview post-image-preview" id="ppImagePreview" hidden>
+                    <img id="ppImagePreviewImg" alt="Featured image preview">
+                    <button type="button" class="icon-btn-small" onclick="D.clearPostImage()" aria-label="Remove">✕</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Status</label>
+                  <label class="radio-row">
+                    <input type="radio" name="ppStatus" value="draft" checked>
+                    <span><strong>Draft</strong><br><small>Saved privately</small></span>
+                  </label>
+                  <label class="radio-row">
+                    <input type="radio" name="ppStatus" value="published">
+                    <span><strong>Publish now</strong><br><small>Live on your blog</small></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="ppContent">Article content *</label>
+                <textarea id="ppContent" class="field" rows="12" placeholder="Write your article here…"></textarea>
+                <div class="field-msg" data-for="ppContent"></div>
+                <p class="hint">Plain text — a blank line starts a new paragraph.</p>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="ppSubmit">Save article</button>
+                <button type="button" class="btn btn-ghost" onclick="D.go('blog')">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ================== PROFILE ================== -->
+        <section class="app-section" id="section-profile" hidden>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">Store profile</h3>
+              </div>
+              <form id="profileForm" novalidate>
+                <div class="avatar-field">
+                  <span class="avatar avatar-lg" id="profileAvatar">AR</span>
+                  <div>
+                    <input type="file" id="profileAvatarInput" accept="image/*" hidden>
+                    <button type="button" class="btn btn-soft" onclick="document.getElementById('profileAvatarInput').click()">Change photo</button>
+                    <p class="hint">Optional — uses a placeholder in this demo.</p>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="pfStoreName">Store name</label>
+                  <input type="text" id="pfStoreName" class="field">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="pfTagline">Tagline</label>
+                  <input type="text" id="pfTagline" class="field">
+                </div>
+                <div class="row-2">
+                  <div class="field-group">
+                    <label class="field-label" for="pfEmail">Email</label>
+                    <input type="email" id="pfEmail" class="field">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="pfPhone">Phone</label>
+                    <input type="tel" id="pfPhone" class="field">
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Save changes</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">Settings</h3>
+              </div>
+              <div class="settings-list">
+                <label class="switch-row">
+                  <span class="switch-label"><strong>Email me when an order is placed</strong><br><small>You'll be notified right away</small></span>
+                  <span class="switch"><input type="checkbox" checked><span class="switch-slider" aria-hidden="true"></span></span>
+                </label>
+                <label class="switch-row">
+                  <span class="switch-label"><strong>Low-stock alerts</strong><br><small>When a product drops below 5 units</small></span>
+                  <span class="switch"><input type="checkbox" checked><span class="switch-slider" aria-hidden="true"></span></span>
+                </label>
+                <label class="switch-row">
+                  <span class="switch-label"><strong>Weekly summary</strong><br><small>A recap of your store every Monday</small></span>
+                  <span class="switch"><input type="checkbox"><span class="switch-slider" aria-hidden="true"></span></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ============================ Confirm modal ============================ -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><h3 id="modalTitle">Are you sure?</h3></div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" type="button" id="modalCancel">Cancel</button>
+        <button class="btn btn-danger" type="button" id="modalOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ Toast area ============================ -->
+  <div class="toast-area" id="toastArea" aria-live="polite"></div>
+
+  <script src="js/prototype.js"></script>
+</body>
+</html>
