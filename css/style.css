@@ -1,0 +1,343 @@
+/* ---------------------------------------------------------------------------
+   GlowSkin — minimal skincare aesthetic
+   Skin-tone neutrals + soft pastel green accents.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --cream: #faf7f2;
+  --paper: #ffffff;
+  --leaf: #6e9a5f;        /* soft pastel green (Bootstrap success is overridden) */
+  --leaf-dark: #5b844e;
+  --ink: #3d3a35;
+  --muted: #8c877d;
+  --line: #e9e3d7;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ------- Brand + buttons: pastel green accents --------------------------- */
+.text-success { color: var(--leaf) !important; }
+
+.btn-success {
+  background-color: var(--leaf);
+  border-color: var(--leaf);
+  color: #fff;
+}
+.btn-success:hover,
+.btn-success:focus,
+.btn-success:active {
+  background-color: var(--leaf-dark) !important;
+  border-color: var(--leaf-dark) !important;
+  color: #fff !important;
+}
+.btn-outline-success {
+  color: var(--leaf);
+  border-color: var(--leaf);
+}
+.btn-outline-success:hover,
+.btn-outline-success:focus,
+.btn-outline-success:active {
+  background-color: var(--leaf) !important;
+  border-color: var(--leaf) !important;
+  color: #fff !important;
+}
+
+.bg-success { background-color: var(--leaf) !important; }
+.bg-success-subtle { background-color: #eef4e9 !important; }
+
+.a-link,
+a.text-success { color: var(--leaf) !important; }
+
+/* ------- Hero ------------------------------------------------------------- */
+.hero {
+  background: linear-gradient(135deg, #eef4e9 0%, var(--cream) 70%);
+  border: 1px solid var(--line);
+}
+
+/* ------- Product cards ---------------------------------------------------- */
+.product-card {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  overflow: hidden;
+}
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+
+.product-img {
+  height: 220px;
+  object-fit: cover;
+}
+.product-img.placeholder {
+  min-height: 220px;
+  background-color: #f1eee7;
+}
+
+.card-img-top {
+  max-height: 220px;
+  object-fit: cover;
+}
+
+/* ------- Thumbnails -------------------------------------------------------- */
+.thumb { width: 64px; height: 64px; object-fit: cover; }
+.thumb-btn { padding: 4px; border-radius: 6px; }
+.cart-thumb { width: 56px; height: 56px; object-fit: cover; }
+.thumb-sm { width: 40px; height: 40px; object-fit: cover; }
+
+/* ------- Blog body ---------------------------------------------------------- */
+.post-body {
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.post-body p { margin-bottom: 1rem; }
+
+/* ------- Tables used in cart / dashboard list ------------------------------ */
+.table { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04); }
+
+/* ------- Dashboard sidebar nav ---------------------------------------------- */
+.nav-link.active { color: var(--leaf); font-weight: 600; }
+
+/* ------- Misc --------------------------------------------------------------- */
+.breadcrumb { font-size: 0.85rem; }
+
+/* ===========================================================================
+   UPDATE: modern, polished forms & product UI
+   (same palette; refines Bootstrap's look, no new libraries)
+   =========================================================================== */
+
+:root {
+  --accent: #d97b4e;      /* warm terracotta for discount badges */
+  --input-border: #cfc9bd;
+  --danger: #b33630;
+}
+
+/* ---------------------------------------------------------------------------
+   Forms & inputs
+   --------------------------------------------------------------------------- */
+
+/* Bare controls (Django auth login form renders widgets WITHOUT Bootstrap
+   classes) get the same refined look as .form-control. */
+input:not([class*="form-"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="file"]):not([type="hidden"]):not([type="range"]):not([type="color"]),
+select:not(.form-select),
+textarea:not(.form-control) {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  padding: 0.5rem 0.8rem;
+  font-size: 1rem;
+  color: var(--ink);
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 1px solid var(--input-border);
+  border-radius: 0.5rem;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+input:not([class*="form-"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="file"]):not([type="hidden"]):not([type="range"]):not([type="color"]):focus,
+select:not(.form-select):focus,
+textarea:not(.form-control):focus {
+  border-color: var(--leaf);
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(110, 154, 95, 0.18);
+}
+
+.form-control,
+.form-select {
+  border: 1px solid var(--input-border);
+  border-radius: 0.5rem;
+  min-height: 42px;                /* comfortable touch height */
+  padding: 0.5rem 0.8rem;
+  color: var(--ink);
+}
+textarea.form-control { min-height: auto; }   /* keep textareas natural */
+.form-control:hover,
+.form-select:hover { border-color: #b9b2a4; }
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--leaf);
+  box-shadow: 0 0 0 0.25rem rgba(110, 154, 95, 0.18);
+}
+.form-control::placeholder { color: #aea99e; }
+.form-control[type="file"] {
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+}
+.form-control[type="file"]::file-selector-button {
+  background-color: #eef4e9;
+  color: var(--leaf-dark);
+  border: 1px solid #d6e4cd;
+  border-radius: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  margin-right: 0.6rem;
+  cursor: pointer;
+}
+.form-control[type="file"]::file-selector-button:hover { background-color: #dfeed5; }
+
+/* Labels, help text, spacing */
+.form-label {
+  font-weight: 500;
+  color: #4a473f;
+  margin-bottom: 0.4rem;
+}
+.form-text { color: var(--muted); margin-top: 0.35rem; }
+.form-check { align-items: center; min-height: 1.5rem; }
+.form-check-input {
+  width: 1.1em;
+  height: 1.1em;
+  margin-top: 0.2em;
+  accent-color: var(--leaf);
+  border: 1px solid #b9b2a4;
+}
+.form-check-input:checked {
+  background-color: var(--leaf);
+  border-color: var(--leaf);
+}
+
+/* Server-side validation messages (rendered by includes/form_field.html).
+   Django marks invalid fields with aria-invalid="true". */
+.form-error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+.form-error::before {
+  content: "!";
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.05rem;
+  border-radius: 50%;
+  background: currentColor;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.7rem;
+  line-height: 1.05rem;
+  text-align: center;
+}
+[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 0.25rem rgba(179, 54, 48, 0.15);
+}
+
+/* ---------------------------------------------------------------------------
+   Buttons
+   --------------------------------------------------------------------------- */
+.btn {
+  border-radius: 0.55rem;
+  font-weight: 500;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
+              border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+.btn:focus-visible {
+  box-shadow: 0 0 0 0.25rem rgba(110, 154, 95, 0.3);
+  outline: 0;
+}
+.btn:disabled,
+.btn.disabled { cursor: not-allowed; opacity: 0.7; }
+.btn-outline-secondary { border-color: #d8d2c6; color: #6b675f; }
+.btn-outline-secondary:hover {
+  background-color: #efeae0;
+  border-color: #d8d2c6;
+  color: #3d3a35;
+}
+.btn-outline-primary { color: var(--leaf-dark); border-color: #c6d8bc; }
+.btn-outline-primary:hover {
+  background-color: #eef4e9;
+  border-color: #c6d8bc;
+  color: var(--leaf-dark);
+}
+.btn-outline-danger { color: var(--danger); border-color: #e4b3af; }
+.btn-outline-danger:hover {
+  background-color: #fbeef0;
+  border-color: #e4b3af;
+  color: var(--danger);
+}
+
+/* ---------------------------------------------------------------------------
+   Product prices + discount badge
+   --------------------------------------------------------------------------- */
+.product-price { font-size: 1.05rem; }
+.price-original { font-size: 0.9em; }
+
+.discount-badge {
+  display: inline-block;
+  padding: 0.28rem 0.55rem;
+  border-radius: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background-color: var(--accent);
+  box-shadow: 0 2px 6px rgba(217, 123, 78, 0.35);
+  white-space: nowrap;
+}
+.position-absolute.discount-badge { padding: 0.32rem 0.55rem; }
+
+/* ---------------------------------------------------------------------------
+   Product gallery (detail page)
+   --------------------------------------------------------------------------- */
+.product-gallery { max-width: 100%; }
+.gallery-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;            /* stable frame: no layout shift when images swap */
+  background-color: #f1eee7;
+}
+.gallery-main {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;            /* preserve aspect ratio, never crop the product */
+  padding: 0.5rem;
+}
+.gallery-placeholder {
+  position: absolute;
+  inset: 0;
+  font-size: 0.95rem;
+}
+.gallery-thumbs { margin-top: 0.5rem; }
+.thumb-btn {
+  flex: 0 0 auto;
+  padding: 4px;
+  background: #fff;
+  border: 2px solid #e9e3d7;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.thumb-btn:hover { border-color: #b9b2a4; }
+.thumb-btn.active {
+  border-color: var(--leaf);
+  box-shadow: 0 0 0 2px rgba(110, 154, 95, 0.25);
+}
+.thumb-btn.broken { border-color: #e4b3af; }
+.thumb-btn .thumb {
+  display: block;
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* ---------------------------------------------------------------------------
+   Cards & general polish (same identity, slightly softer)
+   --------------------------------------------------------------------------- */
+.card { border: 1px solid var(--line); border-radius: 14px; }
+.table > :not(caption) > * > * {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.alert { border-radius: 0.6rem; }
